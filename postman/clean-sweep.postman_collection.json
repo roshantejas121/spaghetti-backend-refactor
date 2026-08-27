@@ -1,0 +1,34 @@
+{
+  "info": {
+    "name": "Clean Sweep Backend API",
+    "_postman_id": "4e7f0cb0-7c3b-4e7d-bc3d-1b4e6d7a8f90",
+    "description": "Regression requests for the refactored layered Express backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        { "name": "List active users", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/users", "host": ["{{baseUrl}}"], "path": ["users"] } } },
+        { "name": "Get user by id", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/users/1", "host": ["{{baseUrl}}"], "path": ["users", "1"] } } },
+        { "name": "Missing user", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/users/99999", "host": ["{{baseUrl}}"], "path": ["users", "99999"] } } },
+        { "name": "Create user", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Grace\",\n  \"lastName\": \"Hopper\",\n  \"email\": \"grace@example.com\"\n}" }, "url": { "raw": "{{baseUrl}}/users", "host": ["{{baseUrl}}"], "path": ["users"] } } },
+        { "name": "Duplicate user email", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Smith\",\n  \"email\": \"alice@example.com\"\n}" }, "url": { "raw": "{{baseUrl}}/users", "host": ["{{baseUrl}}"], "path": ["users"] } } },
+        { "name": "Deactivate user", "request": { "method": "DELETE", "header": [], "url": { "raw": "{{baseUrl}}/users/2", "host": ["{{baseUrl}}"], "path": ["users", "2"] } } }
+      ]
+    },
+    {
+      "name": "Posts",
+      "item": [
+        { "name": "List published posts", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/posts", "host": ["{{baseUrl}}"], "path": ["posts"] } } },
+        { "name": "Get post by id", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/posts/1", "host": ["{{baseUrl}}"], "path": ["posts", "1"] } } },
+        { "name": "Missing post", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/posts/99999", "host": ["{{baseUrl}}"], "path": ["posts", "99999"] } } },
+        { "name": "Create post", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Regression post\",\n  \"content\": \"Created during verification\",\n  \"authorId\": 1\n}" }, "url": { "raw": "{{baseUrl}}/posts", "host": ["{{baseUrl}}"], "path": ["posts"] } } },
+        { "name": "Publish post", "request": { "method": "PATCH", "header": [], "url": { "raw": "{{baseUrl}}/posts/2/publish", "host": ["{{baseUrl}}"], "path": ["posts", "2", "publish"] } } }
+      ]
+    }
+  ]
+}
